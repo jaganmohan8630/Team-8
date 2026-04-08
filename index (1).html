@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cinematic NASA Space VR</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene>
+
+  <!-- Assets -->
+  <a-assets>
+    <!-- Deep space sky -->
+    <img id="space" src="OIP.webp">
+    
+    <!-- Earth texture -->
+    <img id="earth" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/earth.jpg">
+  </a-assets>
+
+  <!-- Camera Rig (cinematic slow movement) -->
+  <a-entity id="rig" position="0 1.6 25"
+            animation="property: position; to: 0 1.6 -10; dur: 60000; easing: linear">
+    
+    <a-camera wasd-controls="acceleration: 20" look-controls>
+      <a-cursor color="#ffffff"></a-cursor>
+    </a-camera>
+
+  </a-entity>
+
+  <!-- Space Sky -->
+  <a-sky src="#space"></a-sky>
+
+  <!-- SUN (cinematic glow) -->
+  <a-entity>
+    <a-sphere position="0 2 -30"
+              radius="5"
+              color="#ffaa00"
+              emissive="#ff5500">
+    </a-sphere>
+
+    <a-light type="point" intensity="4" distance="100" position="0 2 -30"></a-light>
+  </a-entity>
+
+  <!-- EARTH SYSTEM -->
+  <a-entity position="15 2 -30"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 20000">
+
+    <!-- Earth -->
+    <a-sphere radius="2"
+              src="#earth"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
+    </a-sphere>
+
+    <!-- Moon orbit -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 6000">
+      <a-sphere position="4 0 0" radius="0.5" color="#bbbbbb"></a-sphere>
+    </a-entity>
+
+  </a-entity>
+
+  <!-- SATURN -->
+  <a-entity position="30 2 -40"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 30000">
+
+    <a-sphere radius="2.5" color="#d9c58b"></a-sphere>
+
+    <!-- Rings -->
+    <a-ring radius-inner="3" radius-outer="5"
+            rotation="90 0 0"
+            color="#c2b280">
+    </a-ring>
+
+  </a-entity>
+
+  <!-- ASTEROIDS (moving objects) -->
+  <a-entity id="asteroids"></a-entity>
+
+  <!-- Ambient light -->
+  <a-light type="ambient" intensity="0.2"></a-light>
+
+</a-scene>
+
+<script>
+  // Generate cinematic moving asteroids
+  const container = document.querySelector('#asteroids');
+
+  for (let i = 0; i < 50; i++) {
+    let rock = document.createElement('a-sphere');
+
+    let x = (Math.random() - 0.5) * 100;
+    let y = (Math.random() - 0.5) * 50;
+    let z = -50 - Math.random() * 100;
+
+    rock.setAttribute('position', `${x} ${y} ${z}`);
+    rock.setAttribute('radius', Math.random() * 0.5 + 0.2);
+    rock.setAttribute('color', '#888');
+
+    // Floating motion
+    rock.setAttribute('animation', `
+      property: position;
+      to: ${x + 5} ${y + 2} ${z + 10};
+      dir: alternate;
+      loop: true;
+      dur: ${5000 + Math.random() * 5000}
+    `);
+
+    container.appendChild(rock);
+  }
+</script>
+
+</body>
+</html>
